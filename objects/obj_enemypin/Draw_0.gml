@@ -1,0 +1,1 @@
+draw_sprite(spr_pin_enemy, abs((_dir / 22.5) mod 16), x, y - z);

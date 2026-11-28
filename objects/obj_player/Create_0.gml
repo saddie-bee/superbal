@@ -48,6 +48,14 @@ cur_health = 100;
 visual_health = 100;
 player_defeated = false;
 
+//Collision
+collision = false;
+_dist = 0;
+balance_lock = 0;
+fall = false;
+balance_speed_x = 0;
+balance_speed_y = 0;
+
 image_speed = 0;
 
 audio_play_sound(boss, 1, true);

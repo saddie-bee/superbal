@@ -19,8 +19,8 @@
   ],
   "name":"Main_Menu",
   "parent":{
-    "name":"Doom Bowl",
-    "path":"Doom Bowl.yyp",
+    "name":"Rooms",
+    "path":"folders/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

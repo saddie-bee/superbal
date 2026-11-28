@@ -18,19 +18,51 @@ if (grounded){
 	player_state_airborne();
 }
 
+
 //Collision
 var _lay_id = layer_get_id("Tiles_1");
 var _map_id = layer_tilemap_get_id(_lay_id);
-var _tile = tilemap_get_at_pixel(_map_id, x, y);
+var _tile = tilemap_get_at_pixel(_map_id, x + x_speed, y + y_speed);
+
+if (_tile == 0 && !fall){
+	balance_lock = 32;
+	fall = true;
+	x -= x_speed;
+	y -= y_speed;
+	balance_speed_x = x_speed;
+	balance_speed_y = y_speed
+	camera_shake = 8;
+} 
+
+if (sign(balance_speed_y) != sign(y_speed) || sign(balance_speed_x) != sign(x_speed)){
+	fall = false;
+}
+
+if (balance_lock = 1){
+	x += x_speed;
+	y += y_speed;
+}
+
+balance_lock = max(0, balance_lock - 1);
+
+_tile = tilemap_get_at_pixel(_map_id, x, y);
 
 if (_tile == 0){
 	depth = 444;
+} else {
+	if (z < 0 && z > -8){
+		z = 0;
+		z_speed = 0;
+		depth = 100;
+	}
 }
 
-
 z_speed -= gravity_force;
-x += x_speed;
-y += y_speed;
+
+if (balance_lock == 0){
+	x += x_speed;
+	y += y_speed;
+}
 z += z_speed;
 
 if (_tile != 0 && z < 0 && z >= -8){
@@ -50,4 +82,8 @@ if (_tile != 0 && z < 0 && z >= -8){
 }
 
 
-
+//Respawning
+if (z <= -256){
+	room_restart();
+	audio_stop_all();
+}

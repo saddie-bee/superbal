@@ -13,6 +13,7 @@ function player_state_airborne(){
 	if (hold_jump && jumping < 11){
 		z_speed += 1;
 		jumping += 1;
+		depth = 0;
 	}
 	
 	

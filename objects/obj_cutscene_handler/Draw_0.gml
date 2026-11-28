@@ -1,0 +1,1 @@
+draw_sprite_ext(spr_textbox, 0, 24, 196, t_width, t_height, 0, c_white, 1);
