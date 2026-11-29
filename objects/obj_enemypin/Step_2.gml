@@ -12,9 +12,24 @@ hit_cooldown = max(0, hit_cooldown - 1);
 var _player_pointing_dir = (point_direction(x, y, obj_player.x, obj_player.y));
 
 if (_player_pointing_dir < 45 || _player_pointing_dir > 225){
-	depth = 102;
+	depth = obj_player.depth + 2;
 } else {
-	depth = 98;
+	depth = obj_player.depth - 2;
+}
+var _pin = ""
+
+if (instance_number(obj_enemypin) > 1){
+	_pin = instance_nearest(x, y, obj_enemypin);
+	
+	if (abs(x-_pin.x) <= 19 && abs(y-_pin.y) <= 41){
+		var _pin_pointing_dir = (point_direction(x, y, _pin.x, _pin.y));
+	
+		if (_pin_pointing_dir < 45 || _pin_pointing_dir > 225){
+			depth = _pin.depth + 1;
+		} else {
+			depth = _pin.depth - 1;
+		}
+	}
 }
 
 //Collision
@@ -31,3 +46,35 @@ if (_tile == 0 || z < -2){
 		instance_destroy();
 	}
 }
+
+var _fence = instance_nearest(x, y, obj_laser_fence);
+
+if (in_fence && (abs(x - _fence.x) > _fence.sprite_width * 0.5 - 16 || abs(y - _fence.y) > _fence.sprite_height * 0.5 - 16)){
+	instance_create_depth(x, y - z, depth - 4, obj_hit_effect);
+	instance_destroy();
+}
+
+
+//Colliding with another pin
+if (instance_number(obj_enemypin) > 1){
+	
+	_pin = instance_place(x, y, obj_enemypin);
+	
+	if (_pin != -4 && _pin.object_index == obj_enemypin){
+		var _sin = dsin(90 + point_direction(x, y, _pin.x - _pin.x_speed, _pin.y - _pin.y_speed));
+		var _cos = dcos(-90 + point_direction(x, y, _pin.x - _pin.x_speed, _pin.y - _pin.y_speed));
+		if (_pin.y < y){
+			_cos = dcos(90 + point_direction(x, y, _pin.x - _pin.x_speed, _pin.y - _pin.y_speed));
+		}
+
+		if (cooldown == 0 && place_meeting(x, y, _pin)){
+			x_speed = -4 * _sin;
+			y_speed = -4 * _cos
+			_pin.x_speed = 4 * _sin;
+			_pin.y_speed = 4 * _cos
+			cooldown = 16;
+			_pin.cooldown = 16;
+		}
+	}
+}
+

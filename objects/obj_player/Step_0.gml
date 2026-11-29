@@ -24,7 +24,7 @@ var _lay_id = layer_get_id("Tiles_1");
 var _map_id = layer_tilemap_get_id(_lay_id);
 var _tile = tilemap_get_at_pixel(_map_id, x + x_speed, y + y_speed);
 
-if (_tile == 0 && !fall){
+if (knocked_back == 0 && _tile == 0 && !fall){
 	balance_lock = 32;
 	fall = true;
 	x -= x_speed;
@@ -33,6 +33,12 @@ if (_tile == 0 && !fall){
 	balance_speed_y = y_speed
 	camera_shake = 8;
 } 
+
+if (knocked_back > 0){
+	balance_lock = 0;
+	fall = true;
+}
+
 
 if (sign(balance_speed_y) != sign(y_speed) || sign(balance_speed_x) != sign(x_speed)){
 	fall = false;
@@ -58,6 +64,7 @@ if (_tile == 0){
 }
 
 z_speed -= gravity_force;
+z_speed = max(-8, z_speed);
 
 if (balance_lock == 0){
 	x += x_speed;

@@ -4,7 +4,7 @@ y_speed = 0;
 //values
 accel_spd = 0.15;
 decel_spd = 0.1;
-turn_spd = 0.3;
+turn_spd = 0.5;
 gravity_force = 1;
 jumping = 0;
 
@@ -32,9 +32,15 @@ camera_shake = 0;
 
 cam_spd = 0.1;
 
+cam_lock_x = 0;
+cam_lock_y = 0;
+
 //Animation
 frame = 0;
 grounded = true;
+
+
+
 
 //Recording
 record_pos = [x, y]
@@ -55,7 +61,8 @@ balance_lock = 0;
 fall = false;
 balance_speed_x = 0;
 balance_speed_y = 0;
+knocked_back = 0;
 
 image_speed = 0;
 
-audio_play_sound(boss, 1, true);
+//audio_play_sound(boss, 1, true);
