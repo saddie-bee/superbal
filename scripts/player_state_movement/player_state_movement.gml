@@ -20,8 +20,8 @@ function player_state_movement(){
 	}
 
 	//acceleration
-	x_speed = clamp(x_speed + _hor * _move_spd, -12, 12);
-	y_speed = clamp(y_speed + _vert * _move_spd * 0.75, -8, 8);
+	x_speed = clamp(x_speed + _hor * _move_spd, -15, 15);
+	y_speed = clamp(y_speed + _vert * _move_spd * 0.75, -10, 10);
 
 	//deceleration
 	if (!hold_right && !hold_left){

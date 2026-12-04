@@ -8,12 +8,19 @@ if (place_meeting(x, y, obj_player) || timer > 0){
 
 if (timer >= 16 && cleared == false){
 	activate = true;
+	
+	if (timer == 16){
+		audio_play_sound(sfx_electric_on, 0, false);
+		global.enemies_defeated = 0;
+	}
 }
 
 if (place_meeting(x, y, obj_player) && global.enemies_defeated >= enemy_count){
 	activate = false;
+	active = false;
 	cleared = true;
 	global.enemies_defeated = 0;
+	audio_play_sound(sfx_electric_on, 0, false);
 }
 
 if (activate){

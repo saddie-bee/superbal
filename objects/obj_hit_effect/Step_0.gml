@@ -1,6 +1,6 @@
-frame += 0.25;
+frame += 1;
 
-if (frame >= 4){
+if (frame >= 8){
 	instance_destroy();
 }
 

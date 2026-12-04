@@ -9,3 +9,4 @@ record_pos[1] = x;
 record_pos[2] = y;
 
 knocked_back = max(0, knocked_back - 1);
+

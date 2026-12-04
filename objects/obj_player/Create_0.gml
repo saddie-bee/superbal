@@ -1,11 +1,17 @@
+//Starting coordinates
+if (global.player_start_coords[1] != 0){
+	x = global.player_start_coords[1];
+	y = global.player_start_coords[2];
+}
+
 x_speed = 0;
 y_speed = 0;
 
 //values
-accel_spd = 0.15;
+accel_spd = 0.4;
 decel_spd = 0.1;
 turn_spd = 0.5;
-gravity_force = 1;
+gravity_force = 0.75;
 jumping = 0;
 
 //Input
@@ -38,9 +44,6 @@ cam_lock_y = 0;
 //Animation
 frame = 0;
 grounded = true;
-
-
-
 
 //Recording
 record_pos = [x, y]

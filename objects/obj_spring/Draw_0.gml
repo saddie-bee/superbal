@@ -1,0 +1,1 @@
+draw_sprite(spr_spring, frame, x, y);

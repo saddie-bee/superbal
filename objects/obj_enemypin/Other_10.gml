@@ -1,6 +1,6 @@
 /// @desc Wander
 timer += 1;
- _speed = 1;
+ _speed = 0;
  
 if ((timer mod 128) == 0) _temp1 = round(random_range(112, 128));
 
@@ -9,7 +9,7 @@ var _lay_id = layer_get_id("Tiles_1");
 var _map_id = layer_tilemap_get_id(_lay_id);
 var _tile = tilemap_get_at_pixel(_map_id, x + 64 * dsin(_dir + 90), y + 64 * dcos(_dir + 90));
 
-if (abs(x - xstart) > 32) && (abs(y - ystart) > 32) || (_tile == 0){
+if (timer > 64 && abs(x - xstart) > 64) || timer > 64 && (abs(y - ystart) > 64) || (_tile == 0){
 	timer = 0;
 	_dir += 180;
 }

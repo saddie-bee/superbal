@@ -1,3 +1,7 @@
+if (!on_screen){
+	exit;
+}
+
 event_user(state);
 
 x_speed += (_speed * dsin(_dir + 90) - x_speed) * 0.05;
@@ -44,14 +48,17 @@ if (_tile == 0 || z < -2){
 	if (z < -128){
 		instance_create_depth(x, y - z, depth, obj_hit_effect);
 		instance_destroy();
+		audio_play_sound(sfx_enemy_defeated, 0, false);
 	}
 }
 
 var _fence = instance_nearest(x, y, obj_laser_fence);
 
-if (in_fence && (abs(x - _fence.x) > _fence.sprite_width * 0.5 - 16 || abs(y - _fence.y) > _fence.sprite_height * 0.5 - 16)){
+if (in_fence && _fence.activate && (abs(x - _fence.x) > _fence.sprite_width * 0.5 - 16 || abs(y - _fence.y) > _fence.sprite_height * 0.5 - 16)){
 	instance_create_depth(x, y - z, depth - 4, obj_hit_effect);
 	instance_destroy();
+	audio_sound_pitch(sfx_electricity, random_range(0.9, 1.2));
+	audio_play_sound(sfx_electricity, 0, false);
 }
 
 

@@ -6,8 +6,8 @@ function player_state_airborne(){
 	
 	
 	//acceleration
-	x_speed = clamp(x_speed + _hor * _move_spd * 0.75, -8, 8);
-	y_speed = clamp(y_speed + _vert * _move_spd * 0.75 * 0.75, -4, 4);
+	x_speed = clamp(x_speed + _hor * _move_spd * 0.75, -12, 12);
+	y_speed = clamp(y_speed + _vert * _move_spd * 0.75 * 0.75, -6, 6);
 	
 	
 	if (hold_jump && jumping < 11){

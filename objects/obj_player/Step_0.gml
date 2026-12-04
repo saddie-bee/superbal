@@ -24,7 +24,8 @@ var _lay_id = layer_get_id("Tiles_1");
 var _map_id = layer_tilemap_get_id(_lay_id);
 var _tile = tilemap_get_at_pixel(_map_id, x + x_speed, y + y_speed);
 
-if (knocked_back == 0 && _tile == 0 && !fall){
+if (grounded && knocked_back == 0 && _tile == 0 && !fall){
+	audio_play_sound(sfx_balance, 0, false);
 	balance_lock = 32;
 	fall = true;
 	x -= x_speed;
@@ -53,7 +54,7 @@ balance_lock = max(0, balance_lock - 1);
 
 _tile = tilemap_get_at_pixel(_map_id, x, y);
 
-if (_tile == 0){
+if (_tile == 0 && z < 0){
 	depth = 444;
 } else {
 	if (z < 0 && z > -8){
@@ -64,13 +65,18 @@ if (_tile == 0){
 }
 
 z_speed -= gravity_force;
-z_speed = max(-8, z_speed);
 
 if (balance_lock == 0){
 	x += x_speed;
 	y += y_speed;
 }
 z += z_speed;
+
+
+if (_tile != 0 && z_speed < 0 && z >= 0 && z <= abs(z_speed)){
+	z = 0;
+	z_speed = 0;
+}
 
 if (_tile != 0 && z < 0 && z >= -8){
 	grounded = 1
