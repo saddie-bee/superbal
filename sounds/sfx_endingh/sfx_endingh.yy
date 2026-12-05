@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":119.39159,
+  "duration":165.8556,
   "exportDir":"",
   "name":"sfx_endingh",
   "parent":{

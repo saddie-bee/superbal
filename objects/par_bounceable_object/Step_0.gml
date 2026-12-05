@@ -32,11 +32,11 @@ if (cooldown == 0 && place_meeting(x, y, obj_player)){
 		}
 		
 		if(obj_player.x > x){
-			x_speed *= -2 * obj_player._dist * _sin
+			x_speed *= -4 * obj_player._dist * _sin
 		} else {
-			x_speed *= 2 * obj_player._dist * _sin
+			x_speed *= 4 * obj_player._dist * _sin
 		}
-		y_speed *= 2 * obj_player._dist * _cos
+		y_speed *= 4 * obj_player._dist * _cos
 		hit_cooldown = 16;
 		
 		obj_player.camera_shake = abs(obj_player._dist);

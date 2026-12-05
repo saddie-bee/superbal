@@ -30,7 +30,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_square_test",
+    "path":"sprites/spr_square_test/spr_square_test.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

@@ -72,6 +72,10 @@ if (_tile == 0 && z < 0){
 	}
 }
 
+if(grounded){
+	depth = 100;
+}
+
 z_speed -= gravity_force;
 
 if (balance_lock == 0){
