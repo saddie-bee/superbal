@@ -54,7 +54,7 @@ balance_lock = max(0, balance_lock - 1);
 
 _tile = tilemap_get_at_pixel(_map_id, x, y);
 
-if (_tile == 0 && z < 0){
+if (!grounded && _tile == 0 && z < 0){
 	depth = 444;
 } else {
 	if (z < 0 && z > -8){
@@ -72,9 +72,6 @@ if (_tile == 0 && z < 0){
 	}
 }
 
-if(grounded){
-	depth = 100;
-}
 
 z_speed -= gravity_force;
 
