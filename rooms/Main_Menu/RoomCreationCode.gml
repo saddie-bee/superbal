@@ -1,0 +1,1 @@
+audio_play_sound(titlescreen, 0, true);

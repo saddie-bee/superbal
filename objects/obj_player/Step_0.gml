@@ -1,12 +1,6 @@
 if (player_defeated){
-	x += 1
-	y += y_speed
-	y_speed += gravity_force;
-	//image_xscale += 0.5;
-	//image_yscale += 0.5;
-	image_angle += 0.5;
-	
-	if (y_speed <= -10){
+	death_timer += 1;
+	if (death_timer > 31){
 		room_restart();
 	}
 	exit;
@@ -26,13 +20,19 @@ var _tile = tilemap_get_at_pixel(_map_id, x + x_speed, y + y_speed);
 
 if (grounded && knocked_back == 0 && _tile == 0 && !fall){
 	audio_play_sound(sfx_balance, 0, false);
-	balance_lock = 32;
+	brightness_val = 2.0;
+	balance_lock = 24;
 	fall = true;
 	x -= x_speed;
 	y -= y_speed;
 	balance_speed_x = x_speed;
 	balance_speed_y = y_speed
 	camera_shake = 8;
+	
+	repeat(4){
+		var _star = instance_create_depth(x + x_speed, y + 16 + y_speed, depth - 2, obj_star_effect);
+		_star._dir = random_range(0, 360);
+	}
 } 
 
 if (knocked_back > 0){
@@ -58,8 +58,16 @@ if (_tile == 0 && z < 0){
 	depth = 444;
 } else {
 	if (z < 0 && z > -8){
-		z = 0;
+		grounded = 1
 		z_speed = 0;
+	
+		if floor (z_speed) == 0{
+			z_speed = 0;
+		}
+	
+		if z_speed != 0{
+			audio_play_sound(Chair_Bounce, 1, false);
+		}
 		depth = 100;
 	}
 }
@@ -74,13 +82,20 @@ z += z_speed;
 
 
 if (_tile != 0 && z_speed < 0 && z >= 0 && z <= abs(z_speed)){
-	z = 0;
 	z_speed = 0;
+	
+	if floor (z_speed) == 0{
+		z_speed = 0;
+	}
+	
+	if z_speed != 0{
+		audio_play_sound(Chair_Bounce, 1, false);
+	}
 }
 
 if (_tile != 0 && z < 0 && z >= -8){
 	grounded = 1
-	z_speed *= -0.5;
+	z_speed = 0;
 	
 	if floor (z_speed) == 0{
 		z_speed = 0;
@@ -96,7 +111,10 @@ if (_tile != 0 && z < 0 && z >= -8){
 
 
 //Respawning
-if (z <= -256){
-	room_restart();
-	audio_stop_all();
+if (z <= -256 && !player_defeated){
+	player_defeated = true;
+	camera_shake = 20;
+	audio_play_sound(sfx_death, 0, false);
+	instance_create_depth(x, y - z, depth - 2, obj_hit_effect)
+	obj_ripple_transition.x = -3024;
 }

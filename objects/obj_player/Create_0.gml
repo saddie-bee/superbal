@@ -8,10 +8,10 @@ x_speed = 0;
 y_speed = 0;
 
 //values
-accel_spd = 0.4;
-decel_spd = 0.1;
-turn_spd = 0.5;
-gravity_force = 0.75;
+accel_spd = 0.5;
+decel_spd = 0.25;
+turn_spd = 1;
+gravity_force = 0.6;
 jumping = 0;
 
 //Input
@@ -56,6 +56,7 @@ z_speed = 0;
 cur_health = 100;
 visual_health = 100;
 player_defeated = false;
+death_timer = 0;
 
 //Collision
 collision = false;
@@ -65,6 +66,10 @@ fall = false;
 balance_speed_x = 0;
 balance_speed_y = 0;
 knocked_back = 0;
+
+
+u_brightness = shader_get_uniform(shd_brightness, "u_brightness");
+brightness_val = 0.0; 
 
 image_speed = 0;
 

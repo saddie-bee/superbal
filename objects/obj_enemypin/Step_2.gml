@@ -13,6 +13,17 @@ z += z_speed
 
 hit_cooldown = max(0, hit_cooldown - 1);
 
+if (record_timer mod 4 == 0){
+	ds_list_add(pos_record, x, y, _dir, z)
+	
+	if (ds_list_size(pos_record) > 32){
+		ds_list_delete(pos_record, 1);
+		ds_list_delete(pos_record, 1);
+		ds_list_delete(pos_record, 1);
+		ds_list_delete(pos_record, 1);
+	}
+}
+
 var _player_pointing_dir = (point_direction(x, y, obj_player.x, obj_player.y));
 
 if (_player_pointing_dir < 45 || _player_pointing_dir > 225){
@@ -85,3 +96,4 @@ if (instance_number(obj_enemypin) > 1){
 	}
 }
 
+record_timer += 1;

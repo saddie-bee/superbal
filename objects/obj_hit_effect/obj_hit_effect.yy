@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"hit",
-    "path":"sprites/hit/hit.yy",
+    "name":"spr_hit_effect",
+    "path":"sprites/spr_hit_effect/spr_hit_effect.yy",
   },
   "spriteMaskId":null,
   "visible":true,

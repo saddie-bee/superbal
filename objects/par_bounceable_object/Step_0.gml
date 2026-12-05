@@ -23,6 +23,8 @@ if (cooldown == 0 && place_meeting(x, y, obj_player)){
 
 	cooldown = 16;
 	
+	obj_player.brightness_val = 2.0;
+	
 	if (hit_cooldown == 0 && abs(obj_player._dist) > 4){
 		if (abs(obj_player._dist) > 8){
 			audio_sound_pitch(sfx_hit_hard, obj_player._dist * 0.125);
@@ -38,6 +40,8 @@ if (cooldown == 0 && place_meeting(x, y, obj_player)){
 		hit_cooldown = 16;
 		
 		obj_player.camera_shake = abs(obj_player._dist);
+		
+		brightness_val = 2.0;
 	}
 }
 
@@ -47,3 +51,4 @@ if (place_meeting(x, y, obj_door)){
 }
 
 cooldown = max(0, cooldown - 1);
+brightness_val += (1.0 - brightness_val) * 0.1;

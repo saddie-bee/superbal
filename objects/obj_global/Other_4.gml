@@ -1,3 +1,5 @@
 global.enemies_defeated = 0;
-global.restarts += 1;
+if (room == Room1){
+	global.restarts += 1;
+}
 

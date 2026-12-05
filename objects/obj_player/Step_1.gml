@@ -10,3 +10,4 @@ record_pos[2] = y;
 
 knocked_back = max(0, knocked_back - 1);
 
+brightness_val += (1.0 - brightness_val) * 0.1;

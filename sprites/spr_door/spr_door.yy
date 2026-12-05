@@ -25,7 +25,7 @@
   ],
   "name":"spr_door",
   "nineSlice":null,
-  "origin":3,
+  "origin":4,
   "parent":{
     "name":"Gimmicks",
     "path":"folders/Sprites/Gimmicks.yy",
@@ -83,7 +83,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":0,
+    "xorigin":90,
     "yorigin":89,
   },
   "swatchColours":null,

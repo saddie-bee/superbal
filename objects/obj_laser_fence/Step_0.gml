@@ -33,6 +33,9 @@ if (activate){
 			obj_player.x_speed = 2;
 		}
 		
+		audio_play_sound(sfx_electric_on, 0, false);
+		instance_create_depth(obj_player.x, obj_player.y, (obj_player.depth + depth) * 0.5, obj_hit_effect);
+		
 	}
 	
 	if (obj_player.x > bbox_right - 32){
@@ -42,6 +45,10 @@ if (activate){
 		if (abs(obj_player.x_speed) < 2){
 			obj_player.x_speed = -2;
 		}
+		
+		audio_play_sound(sfx_electric_on, 0, false);
+		instance_create_depth(obj_player.x, obj_player.y, (obj_player.depth + depth) * 0.5, obj_hit_effect);
+		
 	}
 	
 	if (obj_player.y < bbox_top + 32){
@@ -50,6 +57,10 @@ if (activate){
 		if (abs(obj_player.y_speed) < 2){
 			obj_player.y_speed = 2
 		}
+		
+		audio_play_sound(sfx_electric_on, 0, false);
+		instance_create_depth(obj_player.x, obj_player.y, (obj_player.depth + depth) * 0.5, obj_hit_effect);
+		
 	}
 	
 	if (obj_player.y > bbox_bottom - 32){
@@ -58,6 +69,10 @@ if (activate){
 		if (abs(obj_player.y_speed) < 2){
 			obj_player.y_speed = -2
 		}
+		
+		audio_play_sound(sfx_electric_on, 0, false);
+		instance_create_depth(obj_player.x, obj_player.y, (obj_player.depth + depth) * 0.5, obj_hit_effect);
+	
 	}
 
 	
